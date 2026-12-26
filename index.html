@@ -1,0 +1,522 @@
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #EAF3FC;
+}
+
+.retrospectiva {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, #527FA9, transparent 45%),
+        linear-gradient(145deg, #102D4E, #244F7C, #527FA9);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.tela {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    animation: aparecer 0.8s ease;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+.numero {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    opacity: 0.75;
+    margin-bottom: 38px;
+}
+
+h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+button {
+    background: #EAF3FC;
+    color: #173B60;
+    border: none;
+    border-radius: 40px;
+    padding: 16px 30px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    margin-top: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+  .foto-nascimento {
+    width: 75%;
+    max-width: 280px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid rgba(255,255,255,0.75);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    margin: 10px auto 25px;
+    display: block;
+}
+  
+/* GALERIA DA DUDA */
+
+.titulo-crescimento {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-bottom: 24px;
+}
+
+.galeria-crescimento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.foto-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fotoEntrar 0.8s ease forwards;
+}
+
+.foto-item:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.foto-item:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.foto-item:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.foto-item:nth-child(4) {
+    animation-delay: 1.4s;
+}
+
+.foto-crescimento {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 17px;
+    border: 3px solid rgba(255,255,255,0.8);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+}
+
+@keyframes fotoEntrar {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* NOSSA HISTÓRIA */
+
+.titulo-encontro {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.texto-encontro {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.foto-nos {
+    width: 90%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid rgba(255,255,255,0.8);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    margin: 10px auto 20px;
+    display: block;
+    animation: fotoEntrar 1s ease forwards;
+}
+/* NOSSA MÚSICA */
+
+.titulo-musica {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.texto-musica {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.player-spotify {
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 14px;
+    margin: 15px auto 25px;
+}
+
+.texto-final-musica {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+</style>
+<div class="retrospectiva">
+
+    <!-- TELA INICIAL -->
+    <section class="tela ativa" id="inicio">
+
+    <p class="numero">30 DE DEZEMBRO • SEU DIA 💙</p>
+
+    <h1>Feliz aniversário, amor!</h1>
+
+    <div class="mensagem">
+        <p>
+        17 anos da pessoa mais importante do mundo todo!
+
+        Amor, quero que saiba que eu te amo MUITO,
+        que tenho muito orgulho de vc e da mulher que
+        vc está se tornando, me inspiro em vc todos
+        os dias, e te admiro completamente.
+
+        Tenho muita sorte de ter conhecido a menina
+        mais linda, esperta, amorosa, companheira e
+        incrível que eu poderia conhecer.
+
+        Obrigado por ter estado comigo por todo esse
+        tempo e por todo o bem que vc me trouxe,
+        eu te amo muito zezinha!
+
+        Agora, vamos pro seu presente:
+        </p>
+    </div>
+
+<button onclick="document.getElementById('inicio').style.display='none'; document.getElementById('capitulo1').style.display='block';">
+    Seguir →
+</button>
+
+</section>
+
+
+
+    <!-- CAPÍTULO 01 -->
+    <section class="tela" id="capitulo1">
+
+    <p class="numero">CAPÍTULO 01 • O COMEÇO DE TUDO</p>
+
+    <h1>
+        Dia 30/12/2009, em Taubaté,
+        no Hospital São Lucas, nasce:
+        o amor da minha vida 🤍
+        </h1>
+
+    <img
+    src="https://i.ibb.co/b5KpZd0b/1654e686-9c61-4d1b-868c-f55e12b807f8.jpg"
+    class="foto-nascimento"
+    alt="Uma lembrança especial da Duda"
+>
+
+    <div class="contador">
+
+        <p class="contador-titulo">
+            Desde aquele dia...
+        </p>
+
+        <div class="tempo">
+            <span id="dias">0</span>
+            <small>dias</small>
+        </div>
+
+        <div class="tempo">
+            <span id="horas">0</span>
+            <small>horas</small>
+        </div>
+
+        <div class="tempo">
+            <span id="minutos">0</span>
+            <small>minutos</small>
+        </div>
+
+        <div class="tempo">
+            <span id="segundos">0</span>
+            <small>segundos</small>
+        </div>
+
+        <p>
+            que você nasceu, amor.
+            Desde então, o mundo ficou
+            extremamente mais feliz. 🤍
+        </p>
+
+    </div>
+
+<button onclick="document.getElementById('capitulo1').style.display='none'; document.getElementById('capitulo2').style.display='block';">
+    Continuar →
+</button>
+
+</section>
+
+<section class="tela" id="capitulo2">
+
+    <p class="numero">CAPÍTULO 02 • OS ANOS PASSARAM</p>
+
+    <h1 class="titulo-crescimento">
+        E então, foi crescendo uma menina linda,
+        esperta (e corinthiana rs) 🤍
+    </h1>
+
+    <div class="galeria-crescimento">
+
+        <div class="foto-item">
+            <img
+                src="https://i.ibb.co/WWYBNJMb/bd2ba602-448b-42ce-a711-673e80e4ea51.jpg"
+                class="foto-crescimento"
+                alt="Duda na infância, foto 1"
+            >
+        </div>
+
+        <div class="foto-item">
+            <img
+                src="https://i.ibb.co/yF5wCtwn/a676a75c-2694-47b7-940d-78355061527e.jpg"
+                class="foto-crescimento"
+                alt="Duda na infância, foto 2"
+            >
+        </div>
+
+        <div class="foto-item">
+            <img
+                src="https://i.ibb.co/KjFby0g8/0ca15439-420e-4141-b86e-6d5b8814cdfc.jpg"
+                class="foto-crescimento"
+                alt="Duda crescendo, foto 3"
+            >
+        </div>
+
+        <div class="foto-item">
+            <img
+                src="https://i.ibb.co/Qjx5NL6h/617499c5-627d-40dd-aa48-5047c2ea01e3.jpg"
+                class="foto-crescimento"
+                alt="Duda adolescente, foto 4"
+            >
+        </div>
+
+    </div>
+
+<button onclick="
+    document.getElementById('capitulo2').style.display='none';
+    document.getElementById('capitulo3').style.display='block';
+">
+    Continuar nossa história →
+</button>
+</section>
+
+<section class="tela" id="capitulo3">
+
+    <p class="numero">CAPÍTULO 03 • NÓS DOIS</p>
+
+    <h1 class="titulo-encontro">
+        E então, você me conheceu. 🤍
+    </h1>
+
+    <p class="texto-encontro">
+        Desde o dia 7 de setembro de 2024, na Forma 9,
+        minha vida nunca mais foi a mesma.
+    </p>
+
+    <img
+        src="https://i.ibb.co/WpBV9GTh/4a354d76-46ca-4fe5-a9dc-f136e66a7c8b.jpg"
+        class="foto-nos"
+        alt="Uma lembrança nossa na viagem"
+    >
+
+<button onclick="
+    document.getElementById('capitulo3').style.display='none';
+    document.getElementById('capitulo4').style.display='block';
+">
+    Ouvir nossa música →
+</button>
+</section>
+<section class="tela" id="capitulo4">
+
+    <p class="numero">CAPÍTULO 04 • A NOSSA MÚSICA</p>
+
+    <h1 class="titulo-musica">
+        Nossa viagem foi incrível...
+    </h1>
+
+    <p class="texto-musica">
+        E na volta descobrimos a nossa música. 🤍
+    </p>
+
+    <iframe
+        class="player-spotify"
+        src="https://open.spotify.com/embed/track/00j16DuIL1HPHjjLMNcYX0?utm_source=generator"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+    </iframe>
+
+    <p class="texto-final-musica">
+        E mesmo depois de 2 anos, a vida nunca parou de ter esse som. 🤍
+    </p>
+
+  <button onclick="
+    document.getElementById('capitulo4').style.display='none';
+    document.getElementById('capitulo5').style.display='block';
+">
+    Reviver nossas lembranças →
+</button>
+</section>
+<script>
+(function() {
+    function atualizarContador() {
+        const nascimento = new Date(2009, 11, 30, 0, 0, 0);
+        const agora = new Date();
+        const diferenca = agora - nascimento;
+
+        document.getElementById("dias").textContent =
+            Math.floor(diferenca / 86400000);
+
+        document.getElementById("horas").textContent =
+            Math.floor((diferenca % 86400000) / 3600000);
+
+        document.getElementById("minutos").textContent =
+            Math.floor((diferenca % 3600000) / 60000);
+
+        document.getElementById("segundos").textContent =
+            Math.floor((diferenca % 60000) / 1000);
+    }
+
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+})();
+</script>
+
+<section class="tela" id="capitulo5">
+
+    <p class="numero">CAPÍTULO 05 • NOSSAS LEMBRANÇAS</p>
+
+    <h1 class="titulo-historia">
+        E então, no dia 14 de janeiro de 2025, começamos a namorar.
+    </h1>
+
+    <p class="intro-historia">
+        E depois? Você já sabe. 🤍
+    </p>
+
+    <div class="momento">
+        <h2 class="titulo-momento">Festa junina 🌽</h2>
+        <img src="https://i.ibb.co/9mzSSGcg/36a76f91-c900-4868-aa5d-123275c7d120.jpg"
+        class="foto-momento"
+        style="width:250px; max-width:85%; height:300px; object-fit:cover; display:block; margin:0 auto;">
+    </div>
+
+    <div class="momento">
+        <h2 class="titulo-momento">Nosso primeiro Dia dos Namorados ❤️</h2>
+        <img src="https://i.ibb.co/tw84q0nQ/IMG-8082.jpg"
+        class="foto-momento"
+        style="width:250px; max-width:85%; height:300px; object-fit:cover; display:block; margin:0 auto;">
+    </div>
+
+    <div class="momento">
+        <h2 class="titulo-momento">Nossa primeira vez na praia 🏖️</h2>
+        <img src="https://i.ibb.co/Q7SfpXJy/5da12a20-9610-45f6-a77f-206bbb8ec3df.jpg"
+        class="foto-momento"
+        style="width:250px; max-width:85%; height:300px; object-fit:cover; display:block; margin:0 auto;">
+    </div>
+
+    <div class="momento">
+        <h2 class="titulo-momento">Nosso primeiro aniversário 🎂</h2>
+        <img src="https://i.ibb.co/N2GkppVx/IMG-0475.jpg"
+        class="foto-momento"
+        style="width:250px; max-width:85%; height:300px; object-fit:cover; display:block; margin:0 auto;">
+    </div>
+
+    <div class="momento">
+        <h2 class="titulo-momento">Carnaval em São Luiz do Paraitinga 🎭</h2>
+        <img src="https://i.ibb.co/609wZY58/IMG-8084.jpg"
+        class="foto-momento"
+        style="width:250px; max-width:85%; height:300px; object-fit:cover; display:block; margin:0 auto;">
+    </div>
+
+    <p class="final-historia">
+        E milhões de lembranças incríveis, que não caberiam em palavras. 🤍
+    </p>
+
+    <button onclick="document.getElementById('capitulo5').style.display='none'; document.getElementById('capitulo6').style.display='block';">
+        Uma última coisa... 🤍
+    </button>
+
+</section>
+<section class="tela" id="capitulo6">
+
+    <p class="numero">CAPÍTULO 06 • COM TODO MEU AMOR</p>
+
+    <h1 class="titulo-final">
+        E que venham muitos outros capítulos... 🤍
+    </h1>
+
+    <div class="texto-final">
+
+        <p>Amor,</p>
+
+        <p>Sua história me emociona, e você está só no começo dessa jornada incrível que vai viver.</p>
+
+        <p>Quero que saiba que eu te amo e vou ser eternamente grato a Deus por ter te colocado na minha vida.</p>
+
+        <p>Espero estar ao seu lado por muito tempo e estar presente em cada capítulo novo que você conquista, te apoiando na felicidade, na tristeza, na alegria e na doença.</p>
+
+        <p>Espero que esse site possa te mostrar pelo menos uma pequena fração do quanto eu te amo e te admiro.</p>
+
+        <p>Feliz aniversário, meu amor! Aproveita seu dia! 🤍</p>
+
+        <p class="assinatura-final">Eu te amo, Zezinha! 🤍</p>
+<button onclick="
+document.getElementById('capitulo6').style.display='none';
+document.getElementById('inicio').style.display='block';
+">
+    Rever nossa história ↺
+</button>
+      
+    </div>
+
+</section>
